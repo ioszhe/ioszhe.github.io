@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ioszhe — software developer</title>
+<meta name="description" content="Personal developer homepage of ioszhe: iOS and TypeScript projects, plus small browser-based developer tools.">
+<style>
+  :root{--bg:#0b1020;--card:#141b31;--text:#e8ecf6;--muted:#9aa7c2;--accent:#6ee7b7;--accent2:#93c5fd;--border:#263155}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#1d2a52 0,var(--bg) 55%);color:var(--text);line-height:1.65}
+  .wrap{max-width:920px;margin:0 auto;padding:48px 20px 72px}
+  header{padding:36px 0 8px}
+  .kicker{color:var(--accent);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;letter-spacing:.04em}
+  h1{font-size:52px;line-height:1.05;margin:10px 0 12px}
+  h2{font-size:26px;margin:44px 0 14px}
+  h3{margin:0 0 6px;font-size:19px}
+  p{color:var(--muted);max-width:68ch}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+  .tag{border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted);background:rgba(20,27,49,.6)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px}
+  .card p{margin:6px 0 12px;font-size:15px}
+  .meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--accent)}
+  textarea,input{width:100%;background:#0d1428;border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
+  textarea{min-height:110px;resize:vertical}
+  button{background:var(--accent);color:#06281a;border:0;border-radius:10px;padding:9px 16px;font-weight:600;cursor:pointer;margin:10px 8px 0 0}
+  button.secondary{background:transparent;color:var(--accent2);border:1px solid var(--border)}
+  pre{background:#0d1428;border:1px solid var(--border);border-radius:10px;padding:12px;overflow:auto;font-size:13px;white-space:pre-wrap;word-break:break-word;min-height:44px}
+  ul{color:var(--muted);padding-left:20px}
+  footer{margin-top:56px;border-top:1px solid var(--border);padding-top:20px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">$ whoami</div>
+    <h1>ioszhe</h1>
+    <p>Software developer. I have been on GitHub since 2012, starting with iOS development in Swift and Objective-C era tooling, and these days I also build small things with TypeScript and the web platform. This page collects my public projects and a few tiny developer utilities I use myself — everything here runs locally in your browser.</p>
+    <div class="tags">
+      <span class="tag">iOS / Swift</span>
+      <span class="tag">TypeScript</span>
+      <span class="tag">Mobile debugging</span>
+      <span class="tag">Web tools</span>
+      <span class="tag">GitHub since 2012</span>
+    </div>
+    <p><a href="https://github.com/ioszhe">github.com/ioszhe</a></p>
+  </header>
+
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="meta">TypeScript · 2026</div>
+      <h3><a href="https://github.com/ioszhe/remake">remake</a></h3>
+      <p>A TypeScript project exploring how to rebuild and rework existing app experiences with modern web tooling. Actively updated in December 2026.</p>
+      <a href="https://github.com/ioszhe/remake">View repository →</a>
+    </div>
+    <div class="card">
+      <div class="meta">Swift · iOS · 2014</div>
+      <h3><a href="https://github.com/ioszhe/CustomNavgationtion">CustomNavgationtion</a></h3>
+      <p>An early Swift experiment with custom iOS navigation controllers — custom transitions and navigation bar behaviour from the first year of Swift.</p>
+      <a href="https://github.com/ioszhe/CustomNavgationtion">View repository →</a>
+    </div>
+  </div>
+
+  <h2>Developer tools</h2>
+  <p>Small utilities that run entirely client-side. Nothing you paste here leaves your browser.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>JSON formatter</h3>
+      <p>Paste JSON to validate and pretty-print it.</p>
+      <textarea id="json-in" placeholder='{"hello":"world"}'></textarea>
+      <button onclick="fmtJson()">Format</button>
+      <pre id="json-out">Result will appear here.</pre>
+    </div>
+    <div class="card">
+      <h3>Unix timestamp</h3>
+      <p>Convert between epoch seconds and a readable date.</p>
+      <input id="ts-in" placeholder="e.g. 1797000000">
+      <button onclick="convTs()">Convert</button>
+      <button class="secondary" onclick="nowTs()">Now</button>
+      <pre id="ts-out">Result will appear here.</pre>
+    </div>
+    <div class="card">
+      <h3>Base64</h3>
+      <p>Encode or decode Base64 text (UTF-8 safe).</p>
+      <textarea id="b64-in" placeholder="Type or paste text"></textarea>
+      <button onclick="encB64()">Encode</button>
+      <button class="secondary" onclick="decB64()">Decode</button>
+      <pre id="b64-out">Result will appear here.</pre>
+    </div>
+  </div>
+
+  <h2>Notes</h2>
+  <div class="card">
+    <h3>How I debug mobile apps</h3>
+    <ul>
+      <li>Reproduce first, then read logs — never guess from a screenshot alone.</li>
+      <li>Check what the server actually returns before blaming the client.</li>
+      <li>Separate build flavour, environment and account state; most “random” bugs live in one of those three.</li>
+      <li>Keep a written checklist of fields, endpoints and versions so the next build can be diffed against the last.</li>
+    </ul>
+  </div>
+
+  <footer>
+    Personal, non-commercial developer homepage · <a href="https://github.com/ioszhe">GitHub</a> · Built as a single static HTML file, no tracking, no cookies.
+  </footer>
+</div>
+<script>
+function fmtJson(){
+  var out=document.getElementById('json-out');
+  try{ out.textContent=JSON.stringify(JSON.parse(document.getElementById('json-in').value),null,2); }
+  catch(e){ out.textContent='Invalid JSON: '+e.message; }
+}
+function convTs(){
+  var v=document.getElementById('ts-in').value.trim();
+  var out=document.getElementById('ts-out');
+  var n=Number(v);
+  if(!v||isNaN(n)){ out.textContent='Please enter a numeric timestamp.'; return; }
+  if(n<1e12) n=n*1000;
+  var d=new Date(n);
+  out.textContent=d.toString()+'\nUTC: '+d.toISOString();
+}
+function nowTs(){
+  var s=Math.floor(Date.now()/1000);
+  document.getElementById('ts-in').value=s;
+  convTs();
+}
+function encB64(){
+  var out=document.getElementById('b64-out');
+  try{ out.textContent=btoa(unescape(encodeURIComponent(document.getElementById('b64-in').value))); }
+  catch(e){ out.textContent='Error: '+e.message; }
+}
+function decB64(){
+  var out=document.getElementById('b64-out');
+  try{ out.textContent=decodeURIComponent(escape(atob(document.getElementById('b64-in').value.trim()))); }
+  catch(e){ out.textContent='Invalid Base64: '+e.message; }
+}
+</script>
+</body>
+</html>
