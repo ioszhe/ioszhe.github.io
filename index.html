@@ -49,6 +49,15 @@
     <p><a href="https://github.com/ioszhe">github.com/ioszhe</a></p>
   </header>
 
+    <div class="card">
+      <h3>2FA / TOTP code</h3>
+      <p>Paste a TOTP secret (Base32) or otpauth:// URL to get the current 6-digit code. Computed locally with WebCrypto; the secret never leaves your browser and is not stored.</p>
+      <input id="totp-in" autofocus placeholder="e.g. JBSWY3DPEHPK3PXP" autocomplete="off" spellcheck="false">
+      <button onclick="startTotp()">Get code</button>
+      <button class="secondary" onclick="copyTotp()">Copy code</button>
+      <pre id="totp-out">Code will appear here.</pre>
+    </div>
+
   <h2>Projects</h2>
   <div class="grid">
     <div class="card">
@@ -82,14 +91,6 @@
       <button onclick="convTs()">Convert</button>
       <button class="secondary" onclick="nowTs()">Now</button>
       <pre id="ts-out">Result will appear here.</pre>
-    </div>
-    <div class="card">
-      <h3>2FA / TOTP code</h3>
-      <p>Paste a TOTP secret (Base32) or otpauth:// URL to get the current 6-digit code. Computed locally with WebCrypto; the secret never leaves your browser and is not stored.</p>
-      <input id="totp-in" placeholder="e.g. JBSWY3DPEHPK3PXP" autocomplete="off" spellcheck="false">
-      <button onclick="startTotp()">Get code</button>
-      <button class="secondary" onclick="copyTotp()">Copy code</button>
-      <pre id="totp-out">Code will appear here.</pre>
     </div>
     <div class="card">
       <h3>Base64</h3>
