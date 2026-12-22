@@ -49,11 +49,11 @@
     <p><a href="https://github.com/ioszhe">github.com/ioszhe</a></p>
   </header>
 
-    <div class="card">
+    <div class="card" id="totp-card">
       <h3>2FA / TOTP code</h3>
       <p>Paste a TOTP secret (Base32) or otpauth:// URL to get the current 6-digit code. Computed locally with WebCrypto; the secret never leaves your browser and is not stored.</p>
       <input id="totp-in" autofocus placeholder="e.g. JBSWY3DPEHPK3PXP" autocomplete="off" spellcheck="false">
-      <button onclick="startTotp()">Get code</button>
+      <button onclick="startTotp(true)">Get code</button>
       <button class="secondary" onclick="copyTotp()">Copy code</button>
       <pre id="totp-out">Code will appear here.</pre>
     </div>
@@ -179,8 +179,8 @@ async function refreshTotp(){
     out.textContent=totpCode.slice(0,3)+' '+totpCode.slice(3)+'\nRefreshes in '+remain+'s';
   }catch(e){ totpCode=''; out.textContent='Error: '+e.message; }
 }
-function startTotp(){
-  refreshTotp();
+function startTotp(autoCopy){
+  refreshTotp().then(function(){ if(autoCopy&&totpCode) copyTotp(); });
   if(totpTimer) clearInterval(totpTimer);
   totpTimer=setInterval(refreshTotp,1000);
 }
@@ -189,9 +189,15 @@ function copyTotp(){
   if(!totpCode){ out.textContent='Get a code first.'; return; }
   navigator.clipboard.writeText(totpCode).then(function(){ out.textContent+='\nCopied.'; });
 }
-if(location.hash.indexOf('#2fa=')===0){
-  document.getElementById('totp-in').value=decodeURIComponent(location.hash.slice(5));
-  startTotp();
+if(location.hash.indexOf('#2fa')===0){
+  document.getElementById('totp-card').scrollIntoView();
+  var sec=location.hash.slice(5);
+  if(sec){
+    document.getElementById('totp-in').value=decodeURIComponent(sec);
+    startTotp(true);
+  }else{
+    document.getElementById('totp-in').focus();
+  }
 }
 function decB64(){
   var out=document.getElementById('b64-out');
